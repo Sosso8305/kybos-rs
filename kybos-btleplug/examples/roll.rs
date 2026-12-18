@@ -42,7 +42,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut events = merge(dice.iter().map(|(die, _)| die));
     let mut rolling = 0usize;
     let mut settled = Vec::new();
-    while let Some(n) = events.next().await {
+    loop {
+        let n = tokio::select! {
+            n = events.next() => match n {
+                Some(n) => n,
+                None => break,
+            },
+            _ = tokio::signal::ctrl_c() => {
+                println!("Stopping...");
+                break;
+            }
+        };
         match n.event {
             DieEvent::Rolling => {
                 if rolling == 0 {
@@ -73,5 +83,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             _ => {}
         }
     }
+
+    // Leave the dice dark and free for the next program. Errors are ignored:
+    // a die may already be disconnected.
+    for (die, _) in &dice {
+        let _ = die.stop_pulse().await;
+        let _ = die.leds_off().await;
+        let _ = die.disconnect().await;
+    }
+    println!("Disconnected.");
     Ok(())
 }
