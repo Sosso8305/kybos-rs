@@ -2,10 +2,11 @@
 name = "kybos-protocol"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
-description.workspace = true
+description = "BLE message encoding and decoding for GoDice smart dice (no_std). Unofficial, not affiliated with Particula."
 keywords.workspace = true
-categories.workspace = true
+categories = ["hardware-support", "no-std", "embedded"]
 readme = "README.md"
 
 [dependencies]

@@ -2,10 +2,21 @@
 name = "kybos-btleplug"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
-description.workspace = true
+description = "btleplug transport (PC, Raspberry Pi) for GoDice smart dice. Unofficial, not affiliated with Particula."
 keywords.workspace = true
-categories.workspace = true
+categories = ["hardware-support", "asynchronous"]
 readme = "README.md"
 
 [dependencies]
+kybos-protocol.workspace = true
+btleplug = "0.13"
+futures = "0.3"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+uuid = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

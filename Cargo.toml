@@ -3,9 +3,14 @@ resolver = "3"
 members = ["kybos", "kybos-protocol", "kybos-btleplug", "kybos-esp"]
 
 [workspace.package]
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 license = "MIT"
-description = "Name reserved for a future Rust library for Bluetooth LE smart dice. No functionality yet."
-keywords = ["dice", "bluetooth", "ble"]
+description = "Unofficial Rust library for GoDice smart dice. Not affiliated with Particula."
+keywords = ["dice", "bluetooth", "ble", "godice"]
 categories = ["hardware-support"]
+
+[workspace.dependencies]
+kybos-protocol = { path = "kybos-protocol", version = "0.1.0" }
+kybos-btleplug = { path = "kybos-btleplug", version = "0.1.0" }

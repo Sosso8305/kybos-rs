@@ -2,10 +2,20 @@
 name = "kybos"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 description.workspace = true
 keywords.workspace = true
 categories.workspace = true
 readme = "README.md"
 
+[features]
+default = []
+btleplug = ["dep:kybos-btleplug"]
+
 [dependencies]
+kybos-protocol.workspace = true
+kybos-btleplug = { workspace = true, optional = true }
+
+[package.metadata.docs.rs]
+features = ["btleplug"]
