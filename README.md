@@ -18,9 +18,9 @@ This repository is a Cargo workspace:
 
 | Crate | Version | Role |
 |-------|---------|------|
-| [`kybos`](kybos/) | 0.1 | Single entry point. Re-exports the protocol and the transport chosen with a feature. |
-| [`kybos-protocol`](kybos-protocol/) | 0.1 | BLE message encoding and decoding, face detection for every shell. `no_std`, no dependency. |
-| [`kybos-btleplug`](kybos-btleplug/) | 0.1 | PC and Raspberry Pi transport on [btleplug](https://crates.io/crates/btleplug), async on tokio. |
+| [`kybos`](kybos/) | 0.2 | Single entry point. Re-exports the protocol and the transport chosen with a feature. |
+| [`kybos-protocol`](kybos-protocol/) | 0.2 | BLE message encoding and decoding, face detection for every shell. `no_std`, no dependency. |
+| [`kybos-btleplug`](kybos-btleplug/) | 0.2 | PC and Raspberry Pi transport on [btleplug](https://crates.io/crates/btleplug), async on tokio. |
 | [`kybos-esp`](kybos-esp/) | 0.0 | ESP32 transport. Name reserved, not implemented yet. |
 
 ```text
@@ -36,7 +36,7 @@ kybos-btleplug        |  re-exports
 
 ```toml
 [dependencies]
-kybos = { version = "0.1", features = ["btleplug"] }
+kybos = { version = "0.2", features = ["btleplug"] }
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"
 ```

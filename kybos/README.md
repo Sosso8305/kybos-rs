@@ -18,7 +18,7 @@ Without a feature, only the transport-independent protocol
 
 ```toml
 [dependencies]
-kybos = { version = "0.1", features = ["btleplug"] }
+kybos = { version = "0.2", features = ["btleplug"] }
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"
 ```

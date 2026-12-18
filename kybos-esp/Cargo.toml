@@ -1,6 +1,6 @@
 [package]
 name = "kybos-esp"
-# Not part of the 0.1 release: this crate only keeps its name reserved for now.
+# Not part of the 0.x releases yet: this crate only keeps its name reserved for now.
 version = "0.0.0"
 edition.workspace = true
 license.workspace = true

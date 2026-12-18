@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "kybos"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kybos-btleplug",
  "kybos-protocol",
@@ -327,7 +327,7 @@ dependencies = [
 
 [[package]]
 name = "kybos-btleplug"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "btleplug",
  "futures",
@@ -344,7 +344,7 @@ version = "0.0.0"
 
 [[package]]
 name = "kybos-protocol"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "libc"
