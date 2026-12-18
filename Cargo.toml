@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["kybos", "kybos-protocol", "kybos-btleplug", "kybos-esp"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+description = "Name reserved for a future Rust library for Bluetooth LE smart dice. No functionality yet."
+keywords = ["dice", "bluetooth", "ble"]
+categories = ["hardware-support"]
