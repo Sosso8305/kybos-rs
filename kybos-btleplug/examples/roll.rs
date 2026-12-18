@@ -1,14 +1,24 @@
-//! Connects to up to three dice, lights them, prints their battery level, then
-//! prints every roll and which die settled first.
+//! Connects to up to three dice, blinks each one in its own color, prints
+//! their battery level, then prints every roll and which die settled first.
+//!
+//! LEDs only blink briefly (when connected and when a roll starts) and are
+//! never left on, to save the dice battery.
 //!
 //! Run with: `cargo run -p kybos-btleplug --example roll`
 
 use std::time::Duration;
 
 use futures::StreamExt;
-use kybos_btleplug::{Die, DieEvent, Rgb, Shell, StableKind, default_adapter, merge, scan};
+use kybos_btleplug::{
+    Die, DieEvent, PulseOptions, Rgb, Shell, StableKind, default_adapter, merge, scan,
+};
 
 const COLORS: [Rgb; 3] = [Rgb::RED, Rgb::GREEN, Rgb::BLUE];
+
+/// Blinks the die three times (200 ms on, 200 ms off); the LEDs end off.
+async fn blink(die: &Die, color: Rgb) -> kybos_btleplug::Result<()> {
+    die.pulse(PulseOptions::new(3, 20, 20, color)).await
+}
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -23,13 +33,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut dice = Vec::new();
     for (die, color) in found.iter().zip(COLORS) {
         let die = Die::connect(die, Shell::D6).await?;
-        die.set_color(color).await?;
+        blink(&die, color).await?;
         println!("{}: battery {}%", die.id(), die.battery_level().await?);
-        dice.push(die);
+        dice.push((die, color));
     }
 
     println!("Roll the dice (Ctrl+C to quit).");
-    let mut events = merge(&dice);
+    let mut events = merge(dice.iter().map(|(die, _)| die));
     let mut rolling = 0usize;
     let mut settled = Vec::new();
     while let Some(n) = events.next().await {
@@ -39,6 +49,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     settled.clear();
                 }
                 rolling += 1;
+                if let Some((die, color)) = dice.iter().find(|(die, _)| *die.id() == n.die) {
+                    // A failed blink must not stop the program.
+                    if let Err(e) = blink(die, *color).await {
+                        eprintln!("{}: blink failed: {e}", n.die);
+                    }
+                }
             }
             DieEvent::Settled {
                 face,
